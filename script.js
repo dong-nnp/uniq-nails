@@ -1,3 +1,18 @@
+// Keep old homepage section links working after moving their content to separate pages.
+const formerSections = new Map([
+  ['#services', '/services'],
+  ['#promotions', '/promotions'],
+  ['#party', '/host-a-party'],
+  ['#gallery', '/gallery'],
+  ['#hours', '/business-hours'],
+  ['#contact', '/contact'],
+]);
+const movedPage = formerSections.get(window.location.hash);
+
+if (movedPage && ['/', '/index.html'].includes(window.location.pathname)) {
+  window.location.replace(movedPage + window.location.search);
+}
+
 const menuButton = document.querySelector('.menu-toggle');
 const mobileMenu = document.querySelector('.mobile-menu');
 const siteHeader = document.querySelector('.site-header');

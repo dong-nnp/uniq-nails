@@ -16,10 +16,8 @@ const mimeTypes = {
 
 http
   .createServer((req, res) => {
-    const urlPath =
-      req.url === "/"
-        ? "/index.html"
-        : decodeURIComponent(req.url.split("?")[0]);
+    const pathname = decodeURIComponent(req.url.split("?")[0]).replace(/\/$/, "");
+    const urlPath = path.extname(pathname) ? pathname : (pathname || "/index") + ".html";
     const filePath = path.resolve(root, `.${urlPath}`);
 
     if (!filePath.startsWith(root + path.sep)) {
